@@ -52,6 +52,8 @@ public class CustomerQueryGraphqlGatewayFilterFactory extends AbstractGatewayFil
                 LOGGER.info("Adjust query operation for customer");
 
                 ModifyRequestBodyGatewayFilterFactory.Config cfg = new ModifyRequestBodyGatewayFilterFactory.Config();
+                cfg.setInClass(String.class);
+                cfg.setOutClass(String.class);
                 cfg.setRewriteFunction(String.class, String.class, new CustomerGraphqlRestReqRewrite(jsonMapper,req));
 
                 GatewayFilter modifyBodyFilter = factory.apply(cfg);

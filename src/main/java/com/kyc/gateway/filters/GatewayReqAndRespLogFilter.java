@@ -3,6 +3,7 @@ package com.kyc.gateway.filters;
 import com.kyc.core.http.WebFluxReqAndRespLogger;
 import org.springframework.cloud.gateway.filter.GatewayFilterChain;
 import org.springframework.cloud.gateway.filter.GlobalFilter;
+import org.springframework.cloud.gateway.filter.NettyWriteResponseFilter;
 import org.springframework.core.Ordered;
 import org.springframework.stereotype.Component;
 import org.springframework.web.server.ServerWebExchange;
@@ -23,6 +24,6 @@ public class GatewayReqAndRespLogFilter extends WebFluxReqAndRespLogger implemen
 
     @Override
     public int getOrder() {
-        return Ordered.HIGHEST_PRECEDENCE+6;
+        return NettyWriteResponseFilter.WRITE_RESPONSE_FILTER_ORDER - 2;
     }
 }

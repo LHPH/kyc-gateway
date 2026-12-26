@@ -21,8 +21,10 @@ logging:
   pattern:
     correlation: "[%X{kyc-correlation-id:-}]"
   level:
+    ROOT: INFO
     org.springframework.cloud.gateway.handler.RoutePredicateHandlerMapping: INFO
     org.springframework.cloud.gateway.handler.predicate.PathRoutePredicateFactory: INFO
+    org.springframework.cloud.gateway.route: INFO
 
 kyc-messages:
   catalog:

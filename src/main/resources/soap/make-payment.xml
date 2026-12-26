@@ -1,0 +1,30 @@
+<soapenv:Envelope xmlns:th="http://www.thymeleaf.org"
+                  xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:pay="http://kyc-payments.com/PaymentTypes" xmlns:com="http://kyc-payments.com/CommonTypes">
+    <soapenv:Header>
+        <wsse:Security
+                xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd"
+                soapenv:mustUnderstand="1">
+            <wsse:BinarySecurityToken
+                    ValueType="urn:ietf:params:oauth:token-type:jwt"
+                    EncodingType="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-soap-message-security-1.0#Base64Binary"
+                    th:text="${token}" />
+        </wsse:Security>
+        <dev:DeviceData xmlns:dev="http://kyc-payments.com/HeaderTypes">
+            <dev:device th:text="${channel}" />
+        </dev:DeviceData>
+    </soapenv:Header>
+    <soapenv:Body>
+        <pay:MakePaymentRequest>
+            <pay:payment>
+                <com:bill th:text="${bill}" />
+                <com:channel th:text="${channelId}" />
+                <com:method th:text="${method}" />
+                <com:amount th:text="${amount}" />
+                <com:motive th:text="${motive}" />
+                <com:reference th:text="${reference}" />
+                <com:office th:text="${office}" />
+            </pay:payment>
+        </pay:MakePaymentRequest>
+    </soapenv:Body>
+</soapenv:Envelope>

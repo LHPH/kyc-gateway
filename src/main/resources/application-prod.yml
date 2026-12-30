@@ -140,7 +140,7 @@ spring:
                 - Path=/gateway/api/payments/customer/payment-methods
                 - Method=GET
               filters:
-                - SetPath=/kyc/soap/KYCPayments
+                - SetPath=/api/payments/kyc/soap/KYCPayments
                 - name: Authentication
                   args:
                     roles:
@@ -156,7 +156,7 @@ spring:
                 - Path=/gateway/api/payments/customer/payment-methods
                 - Method=POST
               filters:
-                - SetPath=/kyc/soap/KYCPayments
+                - SetPath=/api/payments/kyc/soap/KYCPayments
                 - name: Authentication
                   args:
                     roles:
@@ -172,7 +172,7 @@ spring:
                 - Path=/gateway/api/payments/historical
                 - Method=GET
               filters:
-                - SetPath=/kyc/soap/KYCPayments
+                - SetPath=/api/payments/kyc/soap/KYCPayments
                 - name: Authentication
                   args:
                     roles:
@@ -189,7 +189,7 @@ spring:
                 - Path=/gateway/api/payments/payment
                 - Method=GET
               filters:
-                - SetPath=/kyc/soap/KYCPayments
+                - SetPath=/api/payments/kyc/soap/KYCPayments
                 - name: Authentication
                   args:
                     roles:
@@ -206,7 +206,7 @@ spring:
                 - Path=/gateway/api/payments/payment
                 - Method=POST
               filters:
-                - SetPath=/kyc/soap/KYCPayments
+                - SetPath=/api/payments/kyc/soap/KYCPayments
                 - name: Authentication
                   args:
                     roles:

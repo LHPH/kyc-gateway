@@ -131,11 +131,10 @@ spring:
                 - Method=GET
               filters:
                 - SetPath=/kyc/soap/KYCPayments
-                #- name: Authentication
-                #  args:
-                #    roles:
-                #      - CUSTOMER
-                #      - EXECUTIVE
+                - name: Authentication
+                  args:
+                    roles:
+                      - CUSTOMER
                 - name: JsonToSoap
                   args:
                     rewrite-request-function: getCustomerPaymentMethodsReqRewrite
@@ -148,11 +147,10 @@ spring:
                 - Method=POST
               filters:
                 - SetPath=/kyc/soap/KYCPayments
-                #- name: Authentication
-                #  args:
-                #    roles:
-                #      - CUSTOMER
-                #      - EXECUTIVE
+                - name: Authentication
+                  args:
+                    roles:
+                      - CUSTOMER
                 - name: JsonToSoap
                   args:
                     rewrite-request-function: updateCustomerPaymentMethodsReqRewrite
@@ -165,11 +163,11 @@ spring:
                 - Method=GET
               filters:
                 - SetPath=/kyc/soap/KYCPayments
-                #- name: Authentication
-                #  args:
-                #    roles:
-                #      - CUSTOMER
-                #      - EXECUTIVE
+                - name: Authentication
+                  args:
+                    roles:
+                      - CUSTOMER
+                      - EXECUTIVE
                 - name: JsonToSoap
                   args:
                     rewrite-request-function: getHistoricalPaymentsReqRewrite
@@ -182,11 +180,11 @@ spring:
                 - Method=GET
               filters:
                 - SetPath=/kyc/soap/KYCPayments
-                #- name: Authentication
-                #  args:
-                #    roles:
-                #      - CUSTOMER
-                #      - EXECUTIVE
+                - name: Authentication
+                  args:
+                    roles:
+                      - CUSTOMER
+                      - EXECUTIVE
                 - name: JsonToSoap
                   args:
                     rewrite-request-function: getPaymentReqRewrite
@@ -199,11 +197,11 @@ spring:
                 - Method=POST
               filters:
                 - SetPath=/kyc/soap/KYCPayments
-                #- name: Authentication
-                #  args:
-                #    roles:
-                #      - CUSTOMER
-                #      - EXECUTIVE
+                - name: Authentication
+                  args:
+                    roles:
+                      - CUSTOMER
+                      - EXECUTIVE
                 - name: JsonToSoap
                   args:
                     rewrite-request-function: makePaymentReqRewrite

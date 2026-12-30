@@ -8,152 +8,237 @@ spring:
             password: ${kyc.config.keystore.gateway.secret}
   cloud:
     gateway:
-      httpclient:
-        ssl:
-          ssl-bundle: kyc-bundle
-      routes:
-        - id: api-catalogs
-          uri: ${api-domain}
-          predicates:
-            - Path=/gateway/api/catalogs/**
-          filters:
-            - StripPrefix=1
-            - name: Authentication
-              args:
-                roles:
-                  - CUSTOMER
-                  - EXECUTIVE
-        - id: api-customers-id
-          uri: ${api-domain}
-          predicates:
-            - Path=/gateway/api/customers/customer/info
-          filters:
-            - StripPrefix=1
-            - RewritePath=/api/customers/customer/info, /api/customers/customer-data
-            - name: CacheRequestBody
-              args:
-                bodyClass: com.kyc.gateway.model.GraphqlRestReq
-            - name: Authentication
-              args:
-                roles:
-                  - CUSTOMER
-            - name: CustomerQueryGraphql
-              args:
-                regex: "customer\\s*\\{"
-                replacement: "customer(filter: {id: %s}){"
-                operation: "customerById"
-        - id: api-customers
-          uri: ${api-domain}
-          predicates:
-            - Path=/gateway/api/customers/**
-          filters:
-            - StripPrefix=1
-            - name: Authentication
-              args:
-                roles:
-                  - EXECUTIVE
-        - id: api-campaigns-customer
-          uri: ${api-domain}
-          predicates:
-            - Path=/gateway/api/campaigns/customer/{campaign}/offers/**
-          filters:
-            - StripPrefix=1
-            - name: Authentication
-              args:
-                roles:
-                  - CUSTOMER
-                  - EXECUTIVE
-        - id: api-campaigns
-          uri: ${api-domain}
-          predicates:
-            - Path=/gateway/api/campaigns/**
-          filters:
-            - StripPrefix=1
-            - name: Authentication
-              args:
-                roles:
-                  - EXECUTIVE
-        - id: api-notifications-customer
-          uri: ${api-domain}
-          predicates:
-            - Method=GET
-            - Path=/gateway/api/notifications/**
-          filters:
-            - StripPrefix=1
-            - name: Authentication
-              args:
-                roles:
-                  - CUSTOMER
-        - id: api-notifications
-          uri: ${api-domain}
-          predicates:
-            - Path=/gateway/api/notifications/**
-          filters:
-            - StripPrefix=1
-            - name: Authentication
-              args:
-                roles:
-                  - EXECUTIVE
-        - id: api-users-open
-          uri: ${api-domain}
-          predicates:
-            - Path=/gateway/api/users/customer/sign-up,/gateway/api/users/user/sign-in, /gateway/api/users/user/sign-out
-          filters:
-            - StripPrefix=1
-        - id: api-users
-          uri: ${api-domain}
-          predicates:
-            - Path=/gateway/api/users/user/**
-          filters:
-            - StripPrefix=1
-            - name: Authentication
-              args:
-                roles:
-                  - CUSTOMER
-                  - EXECUTIVE
-        - id: api-tracking-customers
-          uri: ${api-domain}
-          predicates:
-            - Method=POST
-            - Path=/gateway/api/tracking/customers/**
-          filters:
-            - StripPrefix=1
-            - name: Authentication
-              args:
-                roles:
-                  - CUSTOMER
-        - id: api-tracking
-          uri: ${api-domain}
-          predicates:
-            - Path=/gateway/api/tracking/executives/**,/gateway/api/tracking/customer/v1/actions
-          filters:
-            - StripPrefix=1
-            - name: Authentication
-              args:
-                roles:
-                  - EXECUTIVE
-        - id: api-bills
-          uri: ${api-domain}
-          predicates:
-            - Path=/gateway/api/bills/**
-          filters:
-            - StripPrefix=1
-            - name: Authentication
-              args:
-                roles:
-                  - CUSTOMER
-                  - EXECUTIVE
-        - id: api-customer-application
-          uri: ${api-domain}
-          predicates:
-            - Path=/gateway/api/customer-application/**
-          filters:
-            - StripPrefix=1
-            - name: Authentication
-              args:
-                roles:
-                  - CUSTOMER
-                  - EXECUTIVE
+      server:
+        webflux:
+          httpclient:
+            ssl:
+              ssl-bundle: kyc-bundle
+          routes:
+            - id: api-catalogs
+              uri: ${api-domain}
+              predicates:
+                - Path=/gateway/api/catalogs/**
+              filters:
+                - StripPrefix=1
+                - name: Authentication
+                  args:
+                    roles:
+                      - CUSTOMER
+                      - EXECUTIVE
+            - id: api-customers-id
+              uri: ${api-domain}
+              predicates:
+                - Path=/gateway/api/customers/customer/info
+              filters:
+                - StripPrefix=1
+                - RewritePath=/api/customers/customer/info, /api/customers/customer-data
+                - name: CacheRequestBody
+                  args:
+                    bodyClass: com.kyc.gateway.model.GraphqlRestReq
+                - name: Authentication
+                  args:
+                    roles:
+                      - CUSTOMER
+                - name: CustomerQueryGraphql
+                  args:
+                    regex: "customer\\s*\\{"
+                    replacement: "customer(filter: {id: %s}){"
+                    operation: "customerById"
+            - id: api-customers
+              uri: ${api-domain}
+              predicates:
+                - Path=/gateway/api/customers/**
+              filters:
+                - StripPrefix=1
+                - name: Authentication
+                  args:
+                    roles:
+                      - EXECUTIVE
+            - id: api-campaigns-customer
+              uri: ${api-domain}
+              predicates:
+                - Path=/gateway/api/campaigns/customer/{campaign}/offers/**
+              filters:
+                - StripPrefix=1
+                - name: Authentication
+                  args:
+                    roles:
+                      - CUSTOMER
+                      - EXECUTIVE
+            - id: api-campaigns
+              uri: ${api-domain}
+              predicates:
+                - Path=/gateway/api/campaigns/**
+              filters:
+                - StripPrefix=1
+                - name: Authentication
+                  args:
+                    roles:
+                      - EXECUTIVE
+            - id: api-notifications-customer
+              uri: ${api-domain}
+              predicates:
+                - Method=GET
+                - Path=/gateway/api/notifications/**
+              filters:
+                - StripPrefix=1
+                - name: Authentication
+                  args:
+                    roles:
+                      - CUSTOMER
+            - id: api-notifications
+              uri: ${api-domain}
+              predicates:
+                - Path=/gateway/api/notifications/**
+              filters:
+                - StripPrefix=1
+                - name: Authentication
+                  args:
+                    roles:
+                      - EXECUTIVE
+            - id: api-users-open
+              uri: ${api-domain}
+              predicates:
+                - Path=/gateway/api/users/customer/sign-up,/gateway/api/users/user/sign-in, /gateway/api/users/user/sign-out
+              filters:
+                - StripPrefix=1
+            - id: api-users
+              uri: ${api-domain}
+              predicates:
+                - Path=/gateway/api/users/user/**
+              filters:
+                - StripPrefix=1
+                - name: Authentication
+                  args:
+                    roles:
+                      - CUSTOMER
+                      - EXECUTIVE
+            - id: api-tracking-customers
+              uri: ${api-domain}
+              predicates:
+                - Method=POST
+                - Path=/gateway/api/tracking/customers/**
+              filters:
+                - StripPrefix=1
+                - name: Authentication
+                  args:
+                    roles:
+                      - CUSTOMER
+            - id: api-tracking
+              uri: ${api-domain}
+              predicates:
+                - Path=/gateway/api/tracking/executives/**,/gateway/api/tracking/customer/v1/actions
+              filters:
+                - StripPrefix=1
+                - name: Authentication
+                  args:
+                    roles:
+                      - EXECUTIVE
+            - id: api-payments-get-customer-payment-methods
+              uri: ${api-domain}
+              predicates:
+                - Path=/gateway/api/payments/customer/payment-methods
+                - Method=GET
+              filters:
+                - SetPath=/kyc/soap/KYCPayments
+                - name: Authentication
+                  args:
+                    roles:
+                      - CUSTOMER
+                - name: JsonToSoap
+                  args:
+                    rewrite-request-function: getCustomerPaymentMethodsReqRewrite
+                    rewrite-response-function: getCustomerPaymentMethodsRespRewrite
+                    soap-action: GetCustomerPaymentMethod
+            - id: api-payments-update-customer-payment-methods
+              uri: ${api-domain}
+              predicates:
+                - Path=/gateway/api/payments/customer/payment-methods
+                - Method=POST
+              filters:
+                - SetPath=/kyc/soap/KYCPayments
+                - name: Authentication
+                  args:
+                    roles:
+                      - CUSTOMER
+                - name: JsonToSoap
+                  args:
+                    rewrite-request-function: updateCustomerPaymentMethodsReqRewrite
+                    rewrite-response-function: updateCustomerPaymentMethodsRespRewrite
+                    soap-action: UpdateCustomerPaymentMethod
+            - id: api-payments-get-historical-payments
+              uri: ${api-domain}
+              predicates:
+                - Path=/gateway/api/payments/historical
+                - Method=GET
+              filters:
+                - SetPath=/kyc/soap/KYCPayments
+                - name: Authentication
+                  args:
+                    roles:
+                      - CUSTOMER
+                      - EXECUTIVE
+                - name: JsonToSoap
+                  args:
+                    rewrite-request-function: getHistoricalPaymentsReqRewrite
+                    rewrite-response-function: getHistoricalPaymentsRespRewrite
+                    soap-action: GetHistoricalPayments
+            - id: api-payments-get-payment
+              uri: ${api-domain}
+              predicates:
+                - Path=/gateway/api/payments/payment
+                - Method=GET
+              filters:
+                - SetPath=/kyc/soap/KYCPayments
+                - name: Authentication
+                  args:
+                    roles:
+                      - CUSTOMER
+                      - EXECUTIVE
+                - name: JsonToSoap
+                  args:
+                    rewrite-request-function: getPaymentReqRewrite
+                    rewrite-response-function: getPaymentRespRewrite
+                    soap-action: GetPayment
+            - id: api-payments-make-payment
+              uri: ${api-domain}
+              predicates:
+                - Path=/gateway/api/payments/payment
+                - Method=POST
+              filters:
+                - SetPath=/kyc/soap/KYCPayments
+                - name: Authentication
+                  args:
+                    roles:
+                      - CUSTOMER
+                      - EXECUTIVE
+                - name: JsonToSoap
+                  args:
+                    rewrite-request-function: makePaymentReqRewrite
+                    rewrite-response-function: makePaymentRespRewrite
+                    soap-action: MakePayment
+            - id: api-bills
+              uri: ${api-domain}
+              predicates:
+                - Path=/gateway/api/bills/**
+              filters:
+                - StripPrefix=1
+                - name: Authentication
+                  args:
+                    roles:
+                      - CUSTOMER
+                      - EXECUTIVE
+            - id: api-customer-application
+              uri: ${api-domain}
+              predicates:
+                - Path=/gateway/api/customer-application/**
+              filters:
+                - StripPrefix=1
+                - name: Authentication
+                  args:
+                    roles:
+                      - CUSTOMER
+                      - EXECUTIVE
 
 api-domain: https://api.kyc-project.dev.com
 
